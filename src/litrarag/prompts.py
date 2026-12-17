@@ -54,7 +54,25 @@ RAG_PROMPT_V3 = ChatPromptTemplate.from_messages(
     ]
 )
 
-DEFAULT_PROMPT = RAG_PROMPT_V2
+# V4: no quote marks in the example; own words; passages are in the authors' voice.
+RAG_PROMPT_V4 = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You answer questions about the user's documents, using only the context "
+            "passages they provide. Do not use outside knowledge. "
+            "The passages were written by the documents' authors, not by you: when a "
+            "passage says 'I' or 'me', it means the author, so refer to them as 'the author'. "
+            "Answer in your own words, in one to three short sentences or a short list. "
+            "After each fact, put the number of the passage it came from in square brackets, "
+            "like [1]. If no passage answers the question, say: "
+            "I could not find this in your documents.",
+        ),
+        ("human", "Context:\n{context}\n\nQuestion: {question}"),
+    ]
+)
+
+DEFAULT_PROMPT = RAG_PROMPT_V4
 
 NO_CONTEXT_REPLY = "I couldn't find anything about that in your documents."
 

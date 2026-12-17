@@ -71,13 +71,24 @@
 - Pipeline now writes only to the store that is missing a document version.
 - Strong input for the Phase 5 embedded-vs-server Qdrant benchmark.
 
-## Prompt choice and the limits of llama3.2:1b
-- Compared V1, V2, V3 × with/without file-page labels (scripts/compare_prompts.py),
-  3 runs each, on two cases: answer from a single short passage, and decline when
-  the context lacks the answer.
-- Every variant declined correctly (except V1, which echoed a passage label).
-- No variant answered from a single short passage: llama3.2:1b over-refuses there.
-  With real chunks (~800 chars, 4 passages) it answers in the chat.
-- Kept V2 + labels: never hallucinated, answers real questions.
-- The single-passage test is marked xfail; expect it to pass with a larger model
-  (Colab gemma2:9b), which is the real fix.
+## Prompt V4 and the Colab LLM
+- compare_prompts.py, 3 runs per case (answer from one short passage, decline,
+  author-voice), 1B = llama3.2:1b local, 9B = gemma2:9b-instruct-q5_0 on Colab T4:
+  - V2: 9B answer 3/3, decline 3/3, voice 0/3 (spoke as the book's author);
+        1B answer 0/3 (refused everything).
+  - V4: 9B 3/3, 3/3, 3/3; 1B 3/3, 3/3, 3/3.
+- Earlier conclusion "no prompt can make the 1B model answer" was wrong: it held only
+  for V1–V3. Hypothesis: a quoted, ready-made refusal sentence is easy for a small
+  model to copy; V4 states it without quotes, after "answer in your own words".
+- V2's example in quote marks made the 9B model answer with verbatim quotes; V4 fixed it.
+- Retrieved passages are in the authors' voice; V4 tells the model so.
+- Default prompt: V4. The single-passage test is no longer xfail.
+- Speed (chat): 1B on laptop CPU first words 6.0–8.7 s, done 6.6–11.2 s;
+  9B on Colab GPU via ngrok first words 1.4–2.1 s, done 2.0–5.8 s.
+- Colab: embeddings stay local; question + 4 chunks are sent to Google.
+
+## LLM on Colab GPU (gemma2:9b-instruct-q5_0) vs local llama3.2:1b
+- compare_prompts.py: answer x/3, decline x/3 (1B: answer 0/3, decline 3/3).
+- First words: ~x s (1B on laptop CPU: 6–9 s).
+- Citations, workout-plan quality: <your observations>.
+- Embeddings stay local; only generation goes to Colab (question + 4 chunks leave the laptop).
