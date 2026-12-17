@@ -8,6 +8,15 @@ LitraRag is a local RAG (Retrieval-Augmented Generation) system. It reads your P
 
 No cloud services, no API keys: documents, vectors and models all stay on your computer.
 
+## Versions
+
+| Version | Status | What it is |
+|---|---|---|
+| [v1.0.0](https://github.com/NuhaKamal/LitraRag/releases/tag/v1.0.0) | Stable | Baseline local RAG |
+| v1.1.0+ | In progress | Quality improvements: evaluation, embeddings, chunking, retrieval |
+
+See [CHANGELOG.md](CHANGELOG.md) for details.
+
 ## Features
 
 - **Selective OCR**: typed PDF pages are read directly; only scanned pages go through Tesseract, in parallel
