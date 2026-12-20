@@ -7,6 +7,7 @@ defined in exactly one place.
 import json
 import re
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -101,3 +102,31 @@ def load_golden(path: Path | str) -> list[GoldenQuestion]:
     if errors:
         raise ValueError("Invalid golden file:\n  " + "\n  ".join(errors))
     return questions
+
+
+def first_hit_rank(question: GoldenQuestion, retrieved: Sequence[tuple[str, str]]) -> int | None:
+    """1-based rank of the first retrieved (file name, text) holding ANY evidence. Pure.
+
+    None means no retrieved chunk contained the evidence (a miss).
+    """
+    for rank, (source_name, text) in enumerate(retrieved, start=1):
+        if any(contains_evidence(ev, source_name, text) for ev in question.evidence):
+            return rank
+    return None
+
+
+@dataclass(frozen=True)
+class Scores:
+    questions: int
+    hit_at: dict[int, float]  # {k: fraction of questions with a hit in the top k}
+    mrr: float
+
+
+def score(ranks: Sequence[int | None], ks: Sequence[int] = (1, 3, 5)) -> Scores:
+    """Turn per-question first-hit ranks into hit@k and MRR. Pure."""
+    n = len(ranks)
+    if n == 0:
+        return Scores(0, {k: 0.0 for k in ks}, 0.0)
+    hit_at = {k: sum(1 for r in ranks if r is not None and r <= k) / n for k in ks}
+    mrr = sum(1 / r for r in ranks if r is not None) / n
+    return Scores(n, hit_at, mrr)

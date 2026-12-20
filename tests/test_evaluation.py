@@ -2,7 +2,15 @@ import json
 
 import pytest
 
-from litrarag.evaluation import Evidence, contains_evidence, load_golden, normalize
+from litrarag.evaluation import (
+    Evidence,
+    GoldenQuestion,
+    contains_evidence,
+    first_hit_rank,
+    load_golden,
+    normalize,
+    score,
+)
 
 
 def test_normalize_unifies_dashes_quotes_spaces_and_case():
@@ -46,3 +54,30 @@ def test_load_golden_reports_all_problems_together(tmp_path):
     assert "duplicate id 'q1'" in message
     assert "unknown type 'nonsense'" in message
     assert "q4" in message  # unanswerable with evidence
+
+
+def _question(*evidence):
+    return GoldenQuestion("q", "?", "multi_source", tuple(evidence), "!")
+
+
+def test_first_hit_rank_finds_the_first_matching_chunk():
+    q = _question(Evidence("a.pdf", 1, "ten sets"))
+    retrieved = [("a.pdf", "nothing here"), ("b.pdf", "ten sets"), ("a.pdf", "do Ten  Sets")]
+    assert first_hit_rank(q, retrieved) == 3  # rank 2 is the wrong file
+
+
+def test_first_hit_rank_accepts_any_evidence():
+    q = _question(Evidence("a.pdf", 1, "alpha"), Evidence("b.pdf", 1, "beta"))
+    assert first_hit_rank(q, [("x.pdf", "zzz"), ("b.pdf", "beta!")]) == 2
+
+
+def test_first_hit_rank_miss_is_none():
+    q = _question(Evidence("a.pdf", 1, "alpha"))
+    assert first_hit_rank(q, [("a.pdf", "beta")]) is None
+
+
+def test_score_computes_hit_at_k_and_mrr():
+    s = score([1, 3, None, 2])
+    assert s.questions == 4
+    assert s.hit_at == {1: 0.25, 3: 0.75, 5: 0.75}
+    assert s.mrr == pytest.approx((1 + 1 / 3 + 0 + 1 / 2) / 4)
