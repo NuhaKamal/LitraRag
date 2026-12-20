@@ -81,3 +81,15 @@
 - Kept V2 + labels: never hallucinated, answers real questions.
 - The single-passage test is marked xfail; expect it to pass with a larger model
   (Colab gemma2:9b), which is the real fix.
+
+## Extraction gap: curved text in posters (found 2026-12-20, Phase 1)
+
+The Eatwell Guide poster prints some guidance along curved arcs. The PDF text
+layer stores these as fragments ("2 por / tions / of su / staina / bly"), so
+words are broken in the indexed chunk. Keyword search cannot match them and
+the embedding loses meaning. Golden question q16 is anchored to an intact
+phrase in the same chunk; answer quality will be checked in Phase 5.
+
+Possible fix (later phase): detect garbled text layers (e.g. very short average
+"word" length) and send those pages to OCR instead, like the existing
+"short text layer counts as scanned" rule.
