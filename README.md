@@ -13,6 +13,7 @@ No cloud services, no API keys: documents, vectors and models all stay on your c
 | Version | Status | What it is |
 |---|---|---|
 | [v1.0.0](https://github.com/NuhaKamal/LitraRag/releases/tag/v1.0.0) | Stable | Baseline local RAG |
+| v1.1.0 | Stable | Evaluation set and retrieval baseline |
 | v1.1.0+ | In progress | Quality improvements: evaluation, embeddings, chunking, retrieval |
 
 See [CHANGELOG.md](CHANGELOG.md) for details.

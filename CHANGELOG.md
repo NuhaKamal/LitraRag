@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Golden evaluation set (30 questions) with evidence checker
+- Retrieval evaluation (`scripts/run_eval.py`): hit@k and MRR per retriever and question type
+- v1 baseline: hybrid hit@5 0.82, hit@10 0.93, MRR 0.62
 
 ## [1.0.0] - 2026-12-17
 

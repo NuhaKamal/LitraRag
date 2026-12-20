@@ -81,3 +81,57 @@
 - Kept V2 + labels: never hallucinated, answers real questions.
 - The single-passage test is marked xfail; expect it to pass with a larger model
   (Colab gemma2:9b), which is the real fix.
+
+## Extraction gap: curved text in posters (found 2026-12-20, Phase 1)
+
+The Eatwell Guide poster prints some guidance along curved arcs. The PDF text
+layer stores these as fragments ("2 por / tions / of su / staina / bly"), so
+words are broken in the indexed chunk. Keyword search cannot match them and
+the embedding loses meaning. Golden question q16 is anchored to an intact
+phrase in the same chunk; answer quality will be checked in Phase 5.
+
+Possible fix (later phase): detect garbled text layers (e.g. very short average
+"word" length) and send those pages to OCR instead, like the existing
+"short text layer counts as scanned" rule.
+
+## Retrieval baseline v1 (2026-12-20, Phase 1)
+
+**Setup:** label `v1-baseline`, commit `af40813`, 28 answerable golden questions,
+3,571 chunks from 25 files. Results saved in `eval/results/`.
+
+| Retriever | hit@1 | hit@3 | hit@5 | hit@10 | MRR | ms/question | Misses |
+|---|---|---|---|---|---|---|---|
+| dense | 0.54 | 0.68 | 0.79 | 0.82 | 0.63 | 71 | q04, q10, q13, q16, q18 |
+| keyword | 0.39 | 0.50 | 0.61 | 0.71 | 0.49 | 11 | 8 questions |
+| **hybrid** (app default) | 0.50 | 0.64 | **0.82** | **0.93** | 0.62 | 21 | q04, q18 |
+
+### Findings
+
+1. **Hybrid finds more, but does not rank better.**
+   It has the fewest misses (2), but its MRR (0.62) is the same as dense alone (0.63),
+   and its hit@1 is slightly lower.
+   → Candidate fix: a reranker (Phase 6).
+
+2. **11% of answers are found, but too low.**
+   hit@5 is 0.82 and hit@10 is 0.93: 3 questions have the right chunk at rank 6-10,
+   so with `top_k = 5` the LLM never sees it.
+   → Candidate fix: reranker, or fusion tuning (Phase 4).
+
+3. **Fusion hurts numeric questions.**
+   Dense: numeric hit@5 = 1.00. Hybrid: 0.71.
+   Common words ("reps", "sets", "per day") let keyword matches push the answer down.
+   RRF gives both retrievers equal weight.
+   → Candidate fix: give dense more weight (Phase 4).
+
+4. **Two paraphrase questions beat every retriever.**
+   - q04 asks about "lowering a weight"; the book says "eccentric".
+   - q18 describes the exercise; the book says "bridge ... short position".
+
+   The embedding model does not bridge these vocabulary gaps.
+   → Watch in Phase 2 (embedding model) and Phase 3 (chunking).
+
+### Caveat
+
+With 28 questions, one question is about 3.6 percentage points, and some
+question types have only 2-3 questions. Treat per-type numbers as clues,
+not proof; trust the overall numbers and patterns that repeat.
