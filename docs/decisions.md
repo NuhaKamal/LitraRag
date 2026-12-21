@@ -105,6 +105,10 @@ Possible fix (later phase): detect garbled text layers (e.g. very short average
 | keyword | 0.39 | 0.50 | 0.61 | 0.71 | 0.49 | 11 | 8 questions |
 | **hybrid** (app default) | 0.50 | 0.64 | **0.82** | **0.93** | 0.62 | 21 | q04, q18 |
 
+**Re-run with the app's real `top_k` (2026-12-21, `v1-baseline-k4`):**
+hybrid **hit@4 = 0.79** (dense 0.75, keyword 0.57). All other numbers identical,
+so the eval is reproducible. 4 answers sit at rank 5-10: found, but not sent to the LLM.
+
 ### Findings
 
 1. **Hybrid finds more, but does not rank better.**

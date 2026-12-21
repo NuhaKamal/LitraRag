@@ -18,7 +18,7 @@ from litrarag.evaluation import GoldenQuestion, Scores, first_hit_rank, load_gol
 from litrarag.schemas import SearchHit
 from litrarag.search import open_retrievers
 
-KS = (1, 3, 5, 10)
+KS = tuple(sorted({1, 3, 5, 10, settings.top_k}))  # always include the app's own top_k
 DEPTH = max(KS)  # retrieve 10, so we can see hits below the top 5 too
 
 
