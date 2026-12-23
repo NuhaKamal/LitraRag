@@ -164,3 +164,12 @@ not proof; trust the overall numbers and patterns that repeat.
   with a real batch.
 
 **Decision:** ingest on Colab with batch 64; keep local Ollama at batch 16 as fallback.
+
+## Experiment: embeddinggemma vs nomic-embed-text (Phase 2b)
+
+**Rule set before running:** adopt embeddinggemma only if hybrid hit@4 rises by
+at least 2 questions (0.79 -> 0.86 or more) and no question answered by v1 is lost.
+
+**Golden set v2 (2026-12-23):** q04 reworded; "eccentric" means the muscle lengthens
+under load, not "lowering". Re-run on v2: v1 hit@4 0.79, embeddinggemma 0.75 (both unchanged).
+q04 is still missed by every retriever with both models. Decision stands: keep nomic-embed-text.
