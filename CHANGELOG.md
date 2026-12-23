@@ -10,6 +10,20 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Retrieval evaluation (`scripts/run_eval.py`): hit@k and MRR per retriever and question type
 - v1 baseline: hybrid hit@5 0.82, hit@10 0.93, MRR 0.62
 
+## [1.2.0] - 2026-12-23
+
+### Added
+- Embedding speed benchmark (`scripts/bench_embed.py`): Colab T4 ~10x faster than laptop
+- Run any configuration through an env file (`uv run --env-file ...`); experiments use separate indexes
+- `run_eval.py` reports hit@top_k (the app's real top_k = 4)
+- embeddinggemma task prefixes in the embedder
+
+### Changed
+- Golden set v2: q04 reworded for accuracy (eccentric = lengthening under load)
+
+### Experiments
+- embeddinggemma vs nomic-embed-text: hybrid hit@4 0.75 vs 0.79; kept nomic (see docs/decisions.md)
+
 ## [1.0.0] - 2026-12-17
 
 First complete version: a local RAG system that runs on an 8 GB laptop.

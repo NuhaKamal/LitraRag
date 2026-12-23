@@ -39,6 +39,12 @@ def test_prefixes_for_known_model_ignores_tag():
     assert prefixes_for("nomic-embed-text:latest") == ("search_document: ", "search_query: ")
 
 
+def test_embeddinggemma_prefixes_are_document_then_query():
+    document, query = prefixes_for("embeddinggemma:latest")
+    assert document == "title: none | text: "
+    assert query == "task: search result | query: "
+
+
 def test_documents_get_document_prefix():
     client = RecordingClient()
     make_embedder(client).embed_documents(["hello"])

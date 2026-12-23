@@ -105,6 +105,10 @@ Possible fix (later phase): detect garbled text layers (e.g. very short average
 | keyword | 0.39 | 0.50 | 0.61 | 0.71 | 0.49 | 11 | 8 questions |
 | **hybrid** (app default) | 0.50 | 0.64 | **0.82** | **0.93** | 0.62 | 21 | q04, q18 |
 
+**Re-run with the app's real `top_k` (2026-12-21, `v1-baseline-k4`):**
+hybrid **hit@4 = 0.79** (dense 0.75, keyword 0.57). All other numbers identical,
+so the eval is reproducible. 4 answers sit at rank 5-10: found, but not sent to the LLM.
+
 ### Findings
 
 1. **Hybrid finds more, but does not rank better.**
@@ -135,3 +139,37 @@ Possible fix (later phase): detect garbled text layers (e.g. very short average
 With 28 questions, one question is about 3.6 percentage points, and some
 question types have only 2-3 questions. Treat per-type numbers as clues,
 not proof; trust the overall numbers and patterns that repeat.
+
+## Embedding speed: laptop vs Colab (2026-12-21, Phase 2a)
+
+**Setup:** `scripts/bench_embed.py`, 500 fixed-sample chunks (seed 42),
+`nomic-embed-text`, pure embedding (no pipeline, no cache).
+
+| Where | Batch | Chunks/s |
+|---|---|---|
+| Laptop (CPU) | 16 | 4.7 |
+| Laptop (CPU) | 64 | 3.1 |
+| Colab T4 via ngrok | 16 | 23.0 |
+| **Colab T4 via ngrok** | **64** | **42.6-48.1** |
+| Colab T4 via ngrok | 128 | 34.2 |
+
+### Findings
+
+- Colab at batch 64 is about **10x faster** than the laptop:
+  ~75 s instead of ~13 min for the full corpus (3,571 chunks).
+- Laptop: batch 64 is *slower* than 16 (CPU and 8 GB RAM saturated). Keep 16 locally.
+- Colab: batch 64 beats 16 by about 2x (fewer network round trips); 128 is slower again.
+- The first timed run in a session is slow (GPU warm-up): an early run showed
+  batch 16 at 7.3 chunks/s; re-run second, it was 23.0. The script now warms up
+  with a real batch.
+
+**Decision:** ingest on Colab with batch 64; keep local Ollama at batch 16 as fallback.
+
+## Experiment: embeddinggemma vs nomic-embed-text (Phase 2b)
+
+**Rule set before running:** adopt embeddinggemma only if hybrid hit@4 rises by
+at least 2 questions (0.79 -> 0.86 or more) and no question answered by v1 is lost.
+
+**Golden set v2 (2026-12-23):** q04 reworded; "eccentric" means the muscle lengthens
+under load, not "lowering". Re-run on v2: v1 hit@4 0.79, embeddinggemma 0.75 (both unchanged).
+q04 is still missed by every retriever with both models. Decision stands: keep nomic-embed-text.

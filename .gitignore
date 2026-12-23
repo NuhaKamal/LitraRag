@@ -11,6 +11,7 @@ logs/
 
 # Secrets
 .env
+.env.*
 
 # Editors and notebooks
 .vscode/

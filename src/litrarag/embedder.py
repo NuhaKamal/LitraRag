@@ -19,6 +19,7 @@ log = get_logger(__name__)
 # Task prefixes some models were trained with: (document prefix, query prefix)
 KNOWN_PREFIXES: dict[str, tuple[str, str]] = {
     "nomic-embed-text": ("search_document: ", "search_query: "),
+    "embeddinggemma": ("title: none | text: ", "task: search result | query: "),
 }
 
 
