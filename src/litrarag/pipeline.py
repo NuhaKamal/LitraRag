@@ -126,6 +126,7 @@ def open_pipeline(settings: Settings) -> Iterator[IngestPipeline]:
         chunk_size=settings.chunk_size,
         chunk_overlap=settings.chunk_overlap,
         dehyphenate=settings.dehyphenate,
+        strip_headers=settings.strip_headers,
     )
 
     with (
