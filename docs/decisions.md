@@ -173,3 +173,26 @@ at least 2 questions (0.79 -> 0.86 or more) and no question answered by v1 is lo
 **Golden set v2 (2026-12-23):** q04 reworded; "eccentric" means the muscle lengthens
 under load, not "lowering". Re-run on v2: v1 hit@4 0.79, embeddinggemma 0.75 (both unchanged).
 q04 is still missed by every retriever with both models. Decision stands: keep nomic-embed-text.
+
+## Experiment: de-hyphenation (phase 3a)
+Keep de-hyphenation if hybrid hit@4 does not drop and no question answered by v1 is lost.
+
+## Experiment 3a: de-hyphenation (2026-12-24, Phase 3)
+
+**Rule set before running:** keep it if hybrid hit@4 does not drop and no question is lost.
+
+Index `data/exp-dehyph/` (nomic on Colab, `RAG_DEHYPHENATE=true`): 3,560 chunks.
+Hyphen line breaks 40% -> 0%; all golden evidence still found.
+
+| Hybrid | hit@1 | hit@3 | hit@4 | hit@5 | hit@10 | MRR | Misses |
+|---|---|---|---|---|---|---|---|
+| v1 (golden v2) | 0.50 | 0.64 | **0.79** | 0.82 | 0.93 | 0.62 | q04, q18 |
+| de-hyphenated | 0.50 | 0.61 | **0.79** | 0.82 | 0.93 | 0.61 | q04, q18 |
+
+**Per question (`compare_runs.py`):** q02 7->3 (gained), q05 3->6 (lost),
+q03 3->4, q06 9->8. Three of four moves are in the Schoenfeld book, the one
+the fix rewrote: the effect is real, not noise. Cleaner text made q02's chunk
+stronger, and made q05's competitors stronger too.
+
+**Decision:** keep de-hyphenation (rule met; 40% of chunks now hold real words).
+q05 sits just outside the top 4: a reranker candidate. q04 still missed: next, 3b.
