@@ -131,6 +131,8 @@ class Settings:
     # Chunking
     chunk_size: int = 800
     chunk_overlap: int = 100
+    dehyphenate: bool = True  # join words broken across lines ("eccen-\ntric")
+    strip_headers: bool = False  # remove repeated headers, footers, page numbers, watermarks
 
     limits: ResourceLimits = field(default_factory=ResourceLimits)
 
