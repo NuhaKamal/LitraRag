@@ -28,12 +28,18 @@ def source_name(hit: SearchHit) -> str:
 
 
 def git_commit() -> str:
-    """Short hash of the code being measured, so every result is traceable."""
+    """Short hash of the code being measured; '-dirty' if there are uncommitted changes."""
     try:
-        out = subprocess.run(
+        commit = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True
-        )
-        return out.stdout.strip()
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return f"{commit}-dirty" if dirty else commit
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
 
