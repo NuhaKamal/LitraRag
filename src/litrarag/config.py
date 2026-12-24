@@ -131,6 +131,7 @@ class Settings:
     # Chunking
     chunk_size: int = 800
     chunk_overlap: int = 100
+    dehyphenate: bool = False  # join words broken across lines ("eccen-\ntric")
 
     limits: ResourceLimits = field(default_factory=ResourceLimits)
 

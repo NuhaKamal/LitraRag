@@ -122,7 +122,11 @@ def open_pipeline(settings: Settings) -> Iterator[IngestPipeline]:
         ocr_min_chars=limits.ocr_min_chars,
         max_workers=limits.max_workers,
     )
-    chunker = LangChainChunker(chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap)
+    chunker = LangChainChunker(
+        chunk_size=settings.chunk_size,
+        chunk_overlap=settings.chunk_overlap,
+        dehyphenate=settings.dehyphenate,
+    )
 
     with (
         SQLiteVectorCache(settings.embedding_cache_path) as cache,
