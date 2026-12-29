@@ -54,6 +54,7 @@ def evaluate(retriever_name: str, retriever, questions: list[GoldenQuestion]) ->
     ranks: dict[str, int | None] = {}
     seconds = 0.0
     sources_seen = False
+    retriever.retrieve("warm up", DEPTH)  # load models first, so loading time isn't counted
     for q in questions:
         start = time.perf_counter()
         hits = retriever.retrieve(q.question, DEPTH)

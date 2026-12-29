@@ -17,6 +17,7 @@ No cloud services, no API keys: documents, vectors and models all stay on your c
 | v1.1.0+ | In progress | Quality improvements: evaluation, embeddings, chunking, retrieval |
 | v1.2.0 | Stable | Colab embedding (~10x faster), embedding model experiment |
 | v1.3.0 | Stable | Cleaner text (de-hyphenation), chunk quality tools |
+| v1.4.0 | Stable | Optional reranker (tested, off by default) |
 
 See [CHANGELOG.md](CHANGELOG.md) for details.
 

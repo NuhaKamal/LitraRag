@@ -221,3 +221,6 @@ Several moves were a single place (q16 4->5, q25 4->5). q16 (Eatwell, one page)
 lost its place although its own text did not change at all.
 Retrieval finds 89-93% of answers in the top 10; the weak point is ranking them
 into the top 4. Next lever: a reranker, not more chunk tweaks.
+
+## Experiment 4a: The reranker adds work to every question, so the rule includes speed:
+Adopt the reranker if hit@4 rises to at least 0.86 (+2 questions), no question answered by hybrid is lost, and it adds no more than about 0.5 s per question on the laptop.

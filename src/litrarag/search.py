@@ -11,13 +11,16 @@ from litrarag.embedder import OllamaEmbedder
 from litrarag.embedding_cache import CachedEmbedder, SQLiteVectorCache
 from litrarag.keyword_index import SQLiteKeywordIndex
 from litrarag.protocols import Retriever
+from litrarag.reranker import FastEmbedReranker, RerankingRetriever
 from litrarag.retriever import DenseRetriever, HybridRetriever, KeywordRetriever
 from litrarag.vector_store import QdrantVectorStore, open_qdrant
 
 
 @contextmanager
 def open_retrievers(settings: Settings) -> Iterator[dict[str, Retriever]]:
-    """Yield the dense, keyword and hybrid retrievers over the real stores."""
+    """Yield the dense, keyword and hybrid retrievers,
+
+    plus a reranked one when settings.rerank is on"""
     with (
         SQLiteVectorCache(settings.embedding_cache_path) as cache,
         SQLiteKeywordIndex(settings.sqlite_path) as keywords,
@@ -42,6 +45,17 @@ def open_retrievers(settings: Settings) -> Iterator[dict[str, Retriever]]:
                 candidates=settings.retrieval_candidates,
                 rrf_k=settings.rrf_k,
             )
-            yield {"dense": dense, "keyword": keyword, "hybrid": hybrid}
+            retrievers: dict[str, Retriever] = {
+                "dense": dense,
+                "keyword": keyword,
+                "hybrid": hybrid,
+            }
+            if settings.rerank:
+                retrievers["reranked"] = RerankingRetriever(
+                    hybrid,
+                    FastEmbedReranker(settings.rerank_model),
+                    candidates=settings.rerank_candidates,
+                )
+            yield retrievers
         finally:
             client.close()
