@@ -13,7 +13,7 @@ import numpy as np
 import numpy.typing as npt
 
 ExtractionMethod = Literal["text", "ocr"]
-HitSource = Literal["dense", "sparse", "hybrid"]
+HitSource = Literal["dense", "sparse", "hybrid", "reranked"]
 Vector = npt.NDArray[np.float32]  # one embedding, shape (dimension,)
 Vectors = npt.NDArray[np.float32]  # a batch, shape (n, dimension); row i belongs to text i
 

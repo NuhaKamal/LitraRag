@@ -151,12 +151,19 @@ class Settings:
             errors.append(
                 f"retrieval_candidates={self.retrieval_candidates} must be >= top_k={self.top_k}"
             )
+        if self.rerank_candidates < self.top_k:
+            errors.append(
+                f"rerank_candidates={self.rerank_candidates} must be >= top_k={self.top_k}"
+            )
         _raise_if_errors("Settings", errors)
 
     # Retrieval
-    top_k: int = 4  # chunks sent to the LLM (4 × ~800 chars fits a 2048-token context)
-    retrieval_candidates: int = 20  # fetched from EACH retriever before fusion
-    rrf_k: int = 60  # RRF smoothing constant (standard value)
+    top_k: int = 4
+    retrieval_candidates: int = 20
+    rrf_k: int = 60
+    rerank: bool = False  # reorder hybrid's candidates with a cross-encoder
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20  # how many hybrid results the reranker re-reads
 
     @classmethod
     def from_env(cls) -> Self:

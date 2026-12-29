@@ -95,4 +95,6 @@ def start_chat(settings: Settings) -> Chat:
     except BaseException:
         resources.close()  # if anything fails, release what was already opened
         raise
-    return Chat(retrievers["hybrid"], generator, top_k=settings.top_k, resources=resources)
+    # The reranked retriever exists only when RAG_RERANK is on; otherwise use hybrid
+    best = retrievers.get("reranked", retrievers["hybrid"])
+    return Chat(best, generator, top_k=settings.top_k, resources=resources)

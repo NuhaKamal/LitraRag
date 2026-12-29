@@ -74,6 +74,12 @@ class Retriever(Protocol):
     def retrieve(self, question: str, k: int = 5) -> tuple[SearchHit, ...]: ...
 
 
+class Reranker(Protocol):
+    """Scores how well each text answers a question: higher = better."""
+
+    def score(self, question: str, texts: Sequence[str]) -> list[float]: ...
+
+
 class Generator(Protocol):
     """Anything that answers a question from retrieved chunks."""
 

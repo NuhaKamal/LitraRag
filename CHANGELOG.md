@@ -6,6 +6,20 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
+### Added
+- Optional cross-encoder reranker (`RAG_RERANK`, off by default): FastEmbed ONNX model
+  on the CPU, re-reading hybrid's top 20 (`src/litrarag/reranker.py`)
+- `Reranker` Protocol, so other reranker models can be swapped in
+- `compare_runs.py --after-retriever`: compare two retrievers from the same run
+- `run_eval.py` warms up each retriever before timing
+- New dependency: `fastembed`
+
+### Experiments
+- MiniLM reranker: hit@3 0.61 -> 0.79, MRR 0.61 -> 0.67, but hit@4 unchanged (0.79)
+  and +0.56 s per question; not adopted (see docs/decisions.md)
+
 ## [1.3.0] - 2026-12-24
 
 ### Added
