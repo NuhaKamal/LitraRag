@@ -11,6 +11,7 @@ from contextlib import ExitStack
 
 from litrarag.config import Settings
 from litrarag.generator import LangChainGenerator
+from litrarag.prompts import PROMPTS
 from litrarag.protocols import Generator, Retriever
 from litrarag.schemas import SearchHit
 from litrarag.search import open_retrievers
@@ -92,6 +93,7 @@ def start_chat(settings: Settings) -> Chat:
             keep_alive=settings.limits.ollama_keep_alive,
             max_tokens=settings.limits.llm_max_tokens,
             temperature=settings.limits.llm_temperature,
+            prompt=PROMPTS[settings.prompt],
         )
     except BaseException:
         resources.close()  # if anything fails, release what was already opened

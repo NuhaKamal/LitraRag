@@ -224,3 +224,34 @@ into the top 4. Next lever: a reranker, not more chunk tweaks.
 
 ## Experiment 4a: The reranker adds work to every question, so the rule includes speed:
 Adopt the reranker if hit@4 rises to at least 0.86 (+2 questions), no question answered by hybrid is lost, and it adds no more than about 0.5 s per question on the laptop.
+
+## Experiment 5a: prompt V4
+Adopt V4 if correct answers rise from 18 to at least 20, wrong answers don't increase (≤ 2), both unanswerable questions are still refused, and citation accuracy stays at 80% or more.
+
+## Experiment 5b: prompt V5, before running
+Adopt V5 if correct answers ≥ 20, wrong ≤ 2, both unanswerable questions refused, and citation accuracy ≥ 80%.
+
+## Experiments 5a/5b: prompts V4 and V5 (2026-12-31, Phase 5)
+
+**Rule set before running (both):** adopt if correct >= 20, wrong <= 2,
+both unanswerable questions refused, and citation accuracy >= 80%.
+Setup: Colab gemma2:9b-instruct-q5_0, temperature 0, top_k 4, end-to-end.
+Correctness scored by hand (28 answerable questions).
+
+| | V2 (default) | V4 | V5 |
+|---|---|---|---|
+| Correct | 18 | 20 | 20 |
+| Partly | 5 | 2 | 3 |
+| Wrong | **2** | 4 | 3 |
+| Honest refusals | 3 | 2 | 2 |
+| Unanswerable refused | 2/2 | 2/2 | 2/2 |
+| Citations hit evidence | **88%** | 79% | 79% |
+
+- V4 ("own words") fixed incomplete answers but misread q14 ("6-8 portions of
+  protein") and invented q18 instead of refusing.
+- V5 added "keep numbers exact with what they count" and "refuse if passages are
+  only related": q14 improved partly; the refusal rule did not work.
+- **Decision: keep V2.** Its quoting style is the most faithful and refuses most
+  honestly. V4/V5 stay selectable via `RAG_PROMPT`. No more prompt experiments.
+- **Every wrong answer (all prompts) is a question whose evidence retrieval did
+  not deliver** (q01, q04, q18). Next lever: retrieval (Phase 6).

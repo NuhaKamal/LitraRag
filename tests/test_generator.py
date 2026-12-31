@@ -1,10 +1,13 @@
 """Tests for prompts.py and generator.py. LangChain's fake chat model replaces Ollama."""
 
+from typing import get_args
+
 import pytest
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
+from litrarag.config import PromptVersion
 from litrarag.generator import LangChainGenerator
-from litrarag.prompts import NO_CONTEXT_REPLY, RAG_PROMPT_V1, RAG_PROMPT_V2, format_context
+from litrarag.prompts import NO_CONTEXT_REPLY, PROMPTS, RAG_PROMPT_V1, RAG_PROMPT_V2, format_context
 from litrarag.schemas import Chunk, SearchHit
 from tests.helpers import needs_ollama_llm
 
@@ -103,3 +106,7 @@ def test_real_llama_declines_when_the_context_lacks_it():
     hits = [make_hit("Squats train the quadriceps and glutes.")]
     answer = generator.answer("What is the capital of France?", hits)
     assert "could not find" in answer.text.lower()
+
+
+def test_every_prompt_version_has_a_template():
+    assert set(PROMPTS) == set(get_args(PromptVersion))

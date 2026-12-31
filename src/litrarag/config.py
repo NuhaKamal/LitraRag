@@ -22,6 +22,7 @@ ENV_PREFIX = "RAG_"
 
 QdrantMode = Literal["embedded", "server"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
+PromptVersion = Literal["v1", "v2", "v3", "v4", "v5"]
 
 
 def _convert(raw: str, target: Any, env_name: str) -> Any:
@@ -130,6 +131,7 @@ class Settings:
     embed_model: str = "nomic-embed-text"
     llm_url: str = "http://localhost:11434"
     llm_model: str = "llama3.2:1b"
+    prompt: PromptVersion = "v2"  # which prompt template answers questions
 
     # Chunking
     chunk_size: int = 800
