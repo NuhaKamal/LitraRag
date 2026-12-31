@@ -6,6 +6,27 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-31
+
+### Added
+- Answer evaluation (`scripts/run_answers.py`): generates every golden answer the way
+  the app does; scores refusals and citations automatically and writes a CSV for
+  scoring correctness by hand. Modes: `end2end` (real retrieval) and `oracle`
+  (evidence guaranteed in the context, to test the LLM alone)
+- Selectable prompt (`RAG_PROMPT=v1..v5`); prompts V4 (own words) and V5
+  (V4 + exact numbers + stricter refusal)
+- LLM temperature setting (`RAG_LLM_TEMPERATURE`); 0 gives repeatable answers
+
+### Changed
+- Platform: Colab runs the LLM (gemma2:9b-instruct-q5_0) and embeddings (nomic)
+
+### Experiments
+- Colab gemma2 9B vs laptop llama3.2:1b: 3.6 s vs 16.7 s per answer; 2/2 vs 0/2
+  unanswerable questions refused; citations work (88% hit the evidence)
+- Prompts, hand-scored (28 answerable): V2 18 correct / 2 wrong, V4 20 / 4,
+  V5 20 / 3; kept V2 as the most faithful (see docs/decisions.md)
+- Finding: every wrong answer is a question whose evidence retrieval did not deliver
+
 ## [1.4.0] - 2026-12-29
 
 ### Added

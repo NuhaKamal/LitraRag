@@ -22,6 +22,7 @@ ENV_PREFIX = "RAG_"
 
 QdrantMode = Literal["embedded", "server"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
+PromptVersion = Literal["v1", "v2", "v3", "v4", "v5"]
 
 
 def _convert(raw: str, target: Any, env_name: str) -> Any:
@@ -82,6 +83,7 @@ class ResourceLimits:
     llm_num_ctx: int = 2048  # LLM context size (uses RAM)
     ollama_keep_alive: str = "2m"  # unload idle models
     llm_max_tokens: int = 300  # cap answer length: bounds time and runaway text
+    llm_temperature: float = 0.1  # 0 = same answer every time (use for evals)
 
     def __post_init__(self) -> None:
         errors = _literal_errors(self)
@@ -95,6 +97,8 @@ class ResourceLimits:
             errors.append(f"ocr_min_chars={self.ocr_min_chars} must be >= 0")
         if self.llm_num_ctx < 512:
             errors.append(f"llm_num_ctx={self.llm_num_ctx} must be >= 512")
+        if not 0 <= self.llm_temperature <= 2:
+            errors.append(f"llm_temperature={self.llm_temperature} must be between 0 and 2")
         if self.llm_max_tokens < 16:
             errors.append(f"llm_max_tokens={self.llm_max_tokens} must be >= 16")
         _raise_if_errors("ResourceLimits", errors)
@@ -127,6 +131,7 @@ class Settings:
     embed_model: str = "nomic-embed-text"
     llm_url: str = "http://localhost:11434"
     llm_model: str = "llama3.2:1b"
+    prompt: PromptVersion = "v2"  # which prompt template answers questions
 
     # Chunking
     chunk_size: int = 800

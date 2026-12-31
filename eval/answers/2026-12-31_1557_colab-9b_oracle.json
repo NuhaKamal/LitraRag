@@ -1,0 +1,452 @@
+{
+  "label": "colab-9b",
+  "mode": "oracle",
+  "model": "gemma2:9b-instruct-q5_0",
+  "top_k": 4,
+  "commit": "9afa61e-dirty",
+  "results": [
+    {
+      "id": "q01",
+      "type": "paraphrase",
+      "question": "I had lunch at 1pm and I train at 4pm. Should I eat something right after my session?",
+      "reference": "Yes. Your last meal was about 3 hours before training, which is more than 2 hours, so eating soon after the workout is worth considering.",
+      "answer": "'One of these meals should be within 2 hours of starting a workout, and then the next meal should be 3-5 hours later. With that said, if the pre-workout meal was more than around 2 hours prior, immediate post-workout nutrition is worth considering.'",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [],
+      "citation_ok": null,
+      "ms": 4437.943700002506
+    },
+    {
+      "id": "q02",
+      "type": "numeric",
+      "question": "How many sets per week should I do for each muscle if I want to build muscle size?",
+      "reference": "About 10 to 20 sets per muscle per week.",
+      "answer": "A volume of approximately 10 to 20 sets per muscle per week appears to be a good general recommendation for hypertrophy-related goals. [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2865.4368000570685
+    },
+    {
+      "id": "q03",
+      "type": "keyword",
+      "question": "What RM ranges define heavy, medium and light loading zones?",
+      "reference": "Heavy is 1RM to 5RM, medium is 6RM to 12RM, and light is 15+RM.",
+      "answer": "Heavy: 1RM to 5RM, Medium: 6RM to 12RM, Light: 15+RM  [2]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": false,
+      "ms": 2980.390799930319
+    },
+    {
+      "id": "q04",
+      "type": "paraphrase",
+      "question": "Can my muscles handle more weight while they lengthen under load than while they shorten?",
+      "reference": "Yes. Eccentric actions, where the muscle is lengthened under load, allow maximal loads about 20% to 40% greater than concentric actions, where it shortens.",
+      "answer": "Eccentric actions, in which activated muscles are forcibly lengthened, afford the ability to use maximal loads that are 20% to 40% greater than that of concentric actions. [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 3086.3449999596924
+    },
+    {
+      "id": "q05",
+      "type": "paraphrase",
+      "question": "Do older people who have been inactive for years need less cardio than younger people to gain muscle?",
+      "reference": "Yes. Untrained elderly men gained similar muscle to younger men after 12 weeks of cycling with about half the total workload, suggesting longer inactivity lowers the volume needed to increase muscle mass.",
+      "answer": "'These findings indicate that longer periods of sedentarism reduce the total volume necessary for increasing muscle mass, which lends credence to the hypothesis that reviving muscle lost over time is easier to achieve than increasing levels that are close to baseline. Thus, higher aerobic training volumes would seemingly be required in untrained younger people to promote an adaptive response.' [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 4467.757199890912
+    },
+    {
+      "id": "q06",
+      "type": "numeric",
+      "question": "How many reps per set should I do if my goal is muscular endurance?",
+      "reference": "12 or more reps per set (strength is 1-5 reps, hypertrophy 6-12 reps).",
+      "answer": "12+ Reps [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 1857.2246998082846
+    },
+    {
+      "id": "q07",
+      "type": "keyword",
+      "question": "What is a training split?",
+      "reference": "A training split means working specific movements or muscles on specific days.",
+      "answer": "A training split refers to working specific movements or muscles on specific days [1].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2165.6825998798013
+    },
+    {
+      "id": "q08",
+      "type": "numeric",
+      "question": "How many days off from lifting should I take each week?",
+      "reference": "At least 1-2 rest days from strength training per week, including 1 full rest/recovery day.",
+      "answer": "'we always recommend at least 1-2 rest days from strength training per week (1 full rest/recovery day)' [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2558.368499856442
+    },
+    {
+      "id": "q09",
+      "type": "keyword",
+      "question": "How do the SP and DP sessions alternate across Week A and Week B in a 3-day split?",
+      "reference": "SP is Squat & Push and DP is Deadlift & Upper Pull. Week A is SP / DP / SP and Week B is DP / SP / DP, so they alternate.",
+      "answer": "Week A: Day 1 \u2013 SP / Day 2 \u2013 DP / Day 3 \u2013 SP.\nWeek B: Day 1 \u2013 DP / Day 2 \u2013 SP / Day 3 \u2013 DP.  [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 3229.938799981028
+    },
+    {
+      "id": "q10",
+      "type": "keyword",
+      "question": "What sets, reps and effort level are prescribed for the Kroc row?",
+      "reference": "3 sets of 20 reps at RPE 10 (each side).",
+      "answer": "Kroc Row: 3x20 @RPE 10 (EACH SIDE) [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2960.5235001072288
+    },
+    {
+      "id": "q11",
+      "type": "paraphrase",
+      "question": "Should I take high-dose antioxidant pills to recover faster from training?",
+      "reference": "No. High-dose antioxidant supplements have been found to blunt some exercise adaptations; antioxidants from a fruit- and vegetable-rich diet appear beneficial instead.",
+      "answer": "'high dosed antioxidant supplements have been found to blunt some exercise adaptations' [2].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 2342.0888998080045
+    },
+    {
+      "id": "q12",
+      "type": "paraphrase",
+      "question": "Can eating more beetroot and leafy greens actually improve my sprint performance?",
+      "reference": "Yes. Dietary nitrates in these vegetables become nitric oxide, which widens blood vessels; a 2016 trial found a 6-day high-nitrate diet improved oxygen consumption, workload and repeated sprint performance.",
+      "answer": "'After only 6 days, nitrate concentrations in the high nitrate group were elevated, and compared to controls there was an improvement in oxygen consumption rates during exercise, workload managed, and repeated sprint performance! Not a bad return on eating more vegetables\u2026' [2]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 3547.380500007421
+    },
+    {
+      "id": "q13",
+      "type": "keyword",
+      "question": "What did the PREDIMED trial find?",
+      "reference": "A Mediterranean-style diet with extra nuts and olive oil reduced the risk of breast cancer, type 2 diabetes and cardiovascular disease.",
+      "answer": "The PREDIMED trial found that a Mediterranean style diet with additional nuts and olive oil leads to a reduced risk of breast cancer, type 2 diabetes, and cardiovascular disease [1].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 3073.46160011366
+    },
+    {
+      "id": "q14",
+      "type": "numeric",
+      "question": "How many drinks should I have per day, and do tea and coffee count?",
+      "reference": "6-8 drinks a day. Water, lower-fat milk and sugar-free drinks, including tea and coffee, all count.",
+      "answer": "'Water, lower fat milk, sugar-free drinks including tea and coffee all count. [1]'",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2504.9672999884933
+    },
+    {
+      "id": "q15",
+      "type": "numeric",
+      "question": "What is the daily limit for fruit juice and smoothies?",
+      "reference": "A combined total of 150ml a day.",
+      "answer": "Limit fruit juice and/or smoothies to a total of 150ml a day. [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2455.2913999650627
+    },
+    {
+      "id": "q16",
+      "type": "keyword",
+      "question": "How often should I eat fish each week?",
+      "reference": "2 portions of sustainably sourced fish per week, one of which should be oily.",
+      "answer": "Eat 2 portions of sustainably sourced fish per week, one of which is oily. [2]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": false,
+      "ms": 2694.87960007973
+    },
+    {
+      "id": "q17",
+      "type": "paraphrase",
+      "question": "How should I position my upper body during squats or lunges to work my glutes more?",
+      "reference": "Lean forward a bit: a forward lean gives a little more glute emphasis, while an upright torso gives a little more quad.",
+      "answer": "Lean forward a little [1].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 1951.502799987793
+    },
+    {
+      "id": "q18",
+      "type": "paraphrase",
+      "question": "Which type of exercise trains the glutes in a way that squats and most deadlifts miss?",
+      "reference": "Bridge variations, such as hip thrusts and glute bridges, which train the glutes in the short position.",
+      "answer": "Bridge variations train the glutes in the short position, something we don\u2019t get from our knee dominant exercises and most hip hinge exercises. [2]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": false,
+      "ms": 2897.2997998353094
+    },
+    {
+      "id": "q19",
+      "type": "numeric",
+      "question": "What rep range does the author prefer for building pure strength?",
+      "reference": "Ladders or straight sets in the 2-5 rep range.",
+      "answer": "'I personally love ladders or straight sets in the 2-5 rep range for building pure strength' [1].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 2582.9546998720616
+    },
+    {
+      "id": "q20",
+      "type": "unanswerable",
+      "question": "What is the correct breathing pattern for freestyle swimming?",
+      "reference": "Not covered in the documents.",
+      "answer": "I could not find this in your documents.",
+      "answerable": false,
+      "refused": true,
+      "evidence_in_context": false,
+      "cited": [],
+      "citation_ok": null,
+      "ms": 2068.942700047046
+    },
+    {
+      "id": "q21",
+      "type": "unanswerable",
+      "question": "How do I set the right saddle height on a road bike?",
+      "reference": "Not covered in the documents.",
+      "answer": "I could not find this in your documents.",
+      "answerable": false,
+      "refused": true,
+      "evidence_in_context": false,
+      "cited": [],
+      "citation_ok": null,
+      "ms": 2113.971499959007
+    },
+    {
+      "id": "q22",
+      "type": "paraphrase",
+      "question": "Why might I feel dizzy if I stop running suddenly?",
+      "reference": "Blood pooling: the heart keeps pumping at the exercising rate, but the muscles have stopped helping return blood, so blood builds up in large muscle groups (mostly the legs), which can cause nausea, dizziness and fainting.",
+      "answer": "'Since the muscles now will have stopped working , extra blood will begin to build up or \u2018pool\u2019 in large muscle groups. This effect is called \u2018blood pooling.\u2019 The legs are most commonly affected due to the extra influence of gravity. Common symptoms are nausea, dizziness and fainting.' [1]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1
+      ],
+      "citation_ok": true,
+      "ms": 4129.201099975035
+    },
+    {
+      "id": "q23",
+      "type": "numeric",
+      "question": "How much can endurance training lower blood pressure in people with mild to moderate hypertension?",
+      "reference": "An average decrease of about 10 mmHg in both systolic and diastolic blood pressure.",
+      "answer": "Endurance training can elicit an average decrease of 10 mmHg in both systolic and diastolic blood pressure in mild and moderate hypertensives [2].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 2772.7136998437345
+    },
+    {
+      "id": "q24",
+      "type": "keyword",
+      "question": "What is DOMS and how long after exercise does it usually appear?",
+      "reference": "Delayed onset of muscular soreness: pain, soreness or stiffness in muscles, typically 12-72 hours after exercise, especially after starting a new programme or doing more eccentric loading.",
+      "answer": "This is the name given to the pain, soreness or stiffness experienced in muscles typically between12-72 hours after exercise [1].  It usually appears 24 to 48 hours after intense exercise [2].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        1,
+        2
+      ],
+      "citation_ok": true,
+      "ms": 3525.557199958712
+    },
+    {
+      "id": "q25",
+      "type": "paraphrase",
+      "question": "What happens to my heart and resting heart rate when I do regular cardio training?",
+      "reference": "The heart muscle gets bigger and contracts more strongly, stroke volume and cardiac output increase, and resting heart rate goes down.",
+      "answer": "Exercise is a stimulus which primarily affects the cardiovascular and neuromuscular systems and so it is within these that most adaptations are experienced.  Cardiovascular and respiratory adaptations to endurance / aerobic training Heart: increased size of the heart muscle ( ventricular hypertrophy) \u2022 increased strength of contraction \u2022 increased stroke volume \u2022 increased cardiac output \u2022 reduced resting heart rate \u2022 increased blood vessel size \u2022 decreased risk of heart disease  \u2022 (Wilmore and Costill, 1999)",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [],
+      "citation_ok": null,
+      "ms": 5528.465799987316
+    },
+    {
+      "id": "q26",
+      "type": "multi_source",
+      "question": "How much carbohydrate per kg should an athlete eat if they train 2-3 hours a day?",
+      "reference": "5-8g of carbohydrate per kg of bodyweight per day (ISSN recommendation for 2-3 hours a day, 5-6 days a week).",
+      "answer": "5-8g/kg per day [2]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 1943.2018999941647
+    },
+    {
+      "id": "q27",
+      "type": "multi_source",
+      "question": "I'm a recreational gym-goer. How many grams of carbs per kg should I aim for daily?",
+      "reference": "About 3-5g of carbohydrate per kg per day.",
+      "answer": "'consuming at least 3-5g/kg is a good recommendation for this group' [3]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        3
+      ],
+      "citation_ok": true,
+      "ms": 2444.118299987167
+    },
+    {
+      "id": "q28",
+      "type": "multi_source",
+      "question": "Why do I need carbs for hard training instead of just running on fat?",
+      "reference": "Demand for fast energy rises with intensity, and carbohydrate can be used much faster than fat; fast-twitch fibres can't use fat well, so carbs are the most efficient fuel above about 65% of max heart rate and for lifting close to failure.",
+      "answer": "'Now the athlete starts. The pace that they are looking to hit necessitates pushing hard, so their heart and breathing rates both increase to allow for proper flow of oxygen and nutrients. This allows for the metabolism of both fatty acids and carbohydrates to occur within the type 2a muscle fibres, with the demand for carbs increasing proportionally to intensity on account of the relative ease with which energy can be extracted quickly.' [4]",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        4
+      ],
+      "citation_ok": false,
+      "ms": 5009.391600033268
+    },
+    {
+      "id": "q29",
+      "type": "ocr",
+      "question": "How much dehydration does it take to hurt my sports performance?",
+      "reference": "As little as 2% dehydration is often said to make a meaningful difference to performance.",
+      "answer": "'It\u2019s often said that dehydration of as little as 2% is enough to make a meaningful difference to your sports performance' [2].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 2940.653699915856
+    },
+    {
+      "id": "q30",
+      "type": "ocr",
+      "question": "Why does my sports drink slosh in my stomach late in a long workout?",
+      "reference": "Sports drinks are formulated for ideal absorption at rest; as you exercise and sweat, your blood's electrolyte concentration drops, so the drink isn't absorbed as well and sits in your gut.",
+      "answer": "'While you exercise and sweat, the electrolyte concentration of your blood decreases and this can result in the all-too-familiar feeling of Lucozade sloshes' [2].",
+      "answerable": true,
+      "refused": false,
+      "evidence_in_context": true,
+      "cited": [
+        2
+      ],
+      "citation_ok": true,
+      "ms": 3174.1461001802236
+    }
+  ]
+}
