@@ -91,6 +91,7 @@ def start_chat(settings: Settings) -> Chat:
             num_ctx=settings.limits.llm_num_ctx,
             keep_alive=settings.limits.ollama_keep_alive,
             max_tokens=settings.limits.llm_max_tokens,
+            temperature=settings.limits.llm_temperature,
         )
     except BaseException:
         resources.close()  # if anything fails, release what was already opened

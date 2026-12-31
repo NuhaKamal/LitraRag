@@ -82,6 +82,7 @@ class ResourceLimits:
     llm_num_ctx: int = 2048  # LLM context size (uses RAM)
     ollama_keep_alive: str = "2m"  # unload idle models
     llm_max_tokens: int = 300  # cap answer length: bounds time and runaway text
+    llm_temperature: float = 0.1  # 0 = same answer every time (use for evals)
 
     def __post_init__(self) -> None:
         errors = _literal_errors(self)
@@ -95,6 +96,8 @@ class ResourceLimits:
             errors.append(f"ocr_min_chars={self.ocr_min_chars} must be >= 0")
         if self.llm_num_ctx < 512:
             errors.append(f"llm_num_ctx={self.llm_num_ctx} must be >= 512")
+        if not 0 <= self.llm_temperature <= 2:
+            errors.append(f"llm_temperature={self.llm_temperature} must be between 0 and 2")
         if self.llm_max_tokens < 16:
             errors.append(f"llm_max_tokens={self.llm_max_tokens} must be >= 16")
         _raise_if_errors("ResourceLimits", errors)
